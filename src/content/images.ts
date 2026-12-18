@@ -15,6 +15,16 @@ export const IMG = {
   gallery3: "/img/gallery-3.jpg",
   gallery4: "/img/gallery-4.jpg",
   gallery5: "/img/gallery-5.jpg",
+
+  /* project2 — imagens ilustrativas dos blocos hoje sem foto */
+  morningMist: "/img/morning-mist.jpg",
+  handsRod: "/img/hands-rod.jpg",
+  woodStove: "/img/wood-stove.jpg",
+  childBank: "/img/child-bank.jpg",
+  sunsetWater: "/img/sunset-water.jpg",
+  coffeeTable: "/img/coffee-table.jpg",
+  dockBoat: "/img/dock-boat.jpg",
+  treesPath: "/img/trees-path.jpg",
 } as const;
 
 export type ImageKey = keyof typeof IMG;

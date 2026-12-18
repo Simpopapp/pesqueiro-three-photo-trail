@@ -3,111 +3,72 @@ import { Link } from "@tanstack/react-router";
 import { HOURS, formatHours } from "@/content/hours";
 import { SITE } from "@/content/site";
 import { Container } from "@/components/site/Container";
+import { ContourLines } from "@/components/site/ContourLines";
 import { FishIcon } from "@/components/site/FishIcon";
+
+const FOOTER_NAV = [
+  { to: "/pesca", label: "Pesca e pesque-pague" },
+  { to: "/cardapio", label: "Cardápio" },
+  { to: "/eventos", label: "Eventos" },
+  { to: "/contato", label: "Contato" },
+] as const;
+
+const blockLabel = "type-eyebrow font-mono text-brass";
+const footerLink = "font-sans text-sm text-on-deep/75 transition-colors hover:text-brass";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-moss-deep text-on-deep">
-      <Container className="grid gap-12 py-16 md:grid-cols-12">
-        <div className="md:col-span-5">
-          <div className="flex items-center gap-3 font-display text-2xl font-light">
-            <FishIcon className="h-5 w-auto text-brass" />
+    <footer className="relative isolate overflow-hidden border-t border-line bg-moss-deep text-on-deep">
+      <ContourLines className="absolute inset-0 -z-10 h-full w-full text-on-deep opacity-20" rings={7} />
+      <Container className="grid gap-x-10 gap-y-12 py-14 md:grid-cols-2 lg:grid-cols-12 lg:py-16">
+        <section className="lg:col-span-4" aria-label="Sobre o pesqueiro">
+          <p className={blockLabel}>Caderno de campo · Campinas</p>
+          <div className="mt-5 flex items-center gap-3 font-display text-2xl font-light">
+            <FishIcon className="h-6 w-auto text-brass" />
             <span>{SITE.name}</span>
           </div>
-          <p className="mt-4 max-w-sm font-sans text-sm leading-relaxed text-on-deep/70">
-            {SITE.intro}
-          </p>
-          <p className="mt-4 font-sans text-sm text-on-deep/70">{SITE.traditionLine}</p>
-        </div>
+          <p className="mt-4 max-w-sm font-sans text-sm leading-relaxed text-on-deep/75">{SITE.intro}</p>
+          <p className="mt-4 font-mono text-xs leading-relaxed text-on-deep/60">{SITE.traditionLine}</p>
+        </section>
 
-        <div className="md:col-span-3">
-          <p className="font-sans text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-brass">
-            Endereço
-          </p>
-          <p className="mt-3 font-sans text-sm leading-relaxed text-on-deep/80">
-            {SITE.address}
-          </p>
-          <p className="mt-2 font-sans text-sm text-on-deep/60">CEP {SITE.cep}</p>
-          <a
-            href={SITE.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-block font-sans text-sm text-brass underline-offset-4 hover:underline"
-          >
-            Ver no mapa
+        <section className="lg:col-span-3" aria-label="Endereço e mapa">
+          <p className={blockLabel}>01 / Como chegar</p>
+          <p className="mt-5 font-sans text-sm leading-relaxed text-on-deep/85">{SITE.address}</p>
+          <p className="mt-2 font-mono text-xs text-on-deep/60">CEP {SITE.cep}</p>
+          <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex border-b border-brass/60 pb-1 font-mono text-xs text-brass transition-colors hover:text-on-deep">
+            Abrir mapa ↗
           </a>
-        </div>
+        </section>
 
-        <div className="md:col-span-2">
-          <p className="font-sans text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-brass">
-            Horário
-          </p>
-          <ul className="mt-3 space-y-1 font-sans text-sm text-on-deep/80">
-            {HOURS.filter((entry) => !entry.closed).map((entry) => (
-              <li key={entry.day} className="tabular-nums">
-                {entry.day.slice(0, 3)} · {formatHours(entry)}
+        <section className="lg:col-span-2" aria-label="Horários de funcionamento">
+          <p className={blockLabel}>02 / Horários</p>
+          <ul className="mt-5 space-y-2 font-mono text-xs tabular-nums text-on-deep/80">
+            {HOURS.map((entry) => (
+              <li key={entry.day} className="flex justify-between gap-3">
+                <span>{entry.day.slice(0, 3)}</span>
+                <span>{formatHours(entry)}</span>
               </li>
             ))}
-            <li className="text-on-deep/50">Qua · Fechado</li>
           </ul>
-        </div>
+        </section>
 
-        <div className="md:col-span-2">
-          <p className="font-sans text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-brass">
-            Fale com a gente
-          </p>
-          <a
-            href={SITE.phoneHref}
-            className="mt-3 block font-sans text-sm text-on-deep/80 hover:text-brass"
-          >
-            {SITE.phone}
-          </a>
-          <a
-            href={SITE.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 block font-sans text-sm text-on-deep/80 hover:text-brass"
-          >
-            Instagram
-          </a>
-          <a
-            href={SITE.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 block font-sans text-sm text-on-deep/80 hover:text-brass"
-          >
-            Facebook
-          </a>
-
-          <nav aria-label="Rodapé" className="mt-5 flex flex-col gap-1">
-            <Link to="/pesca" className="font-sans text-xs text-on-deep/60 hover:text-brass">
-              Pesque-pague
-            </Link>
-            <Link
-              to="/cardapio"
-              className="font-sans text-xs text-on-deep/60 hover:text-brass"
-            >
-              Cardápio
-            </Link>
-            <Link to="/eventos" className="font-sans text-xs text-on-deep/60 hover:text-brass">
-              Eventos
-            </Link>
-            <Link
-              to="/contato"
-              className="font-sans text-xs text-on-deep/60 hover:text-brass"
-            >
-              Contato
-            </Link>
+        <section className="lg:col-span-3" aria-label="Contato e navegação">
+          <p className={blockLabel}>03 / Fale com a gente</p>
+          <a href={SITE.phoneHref} className="mt-5 block font-mono text-sm text-on-deep transition-colors hover:text-brass">{SITE.phone}</a>
+          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className={`${footerLink} mt-2 block`}>Instagram ↗</a>
+          <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" className={`${footerLink} mt-1 block`}>Facebook ↗</a>
+          <nav aria-label="Navegação do rodapé" className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2">
+            {FOOTER_NAV.map((item) => (
+              <Link key={item.to} to={item.to} className={footerLink}>{item.label}</Link>
+            ))}
           </nav>
-        </div>
+        </section>
       </Container>
 
       <div className="border-t border-on-deep/15">
-        <Container className="flex flex-wrap items-center justify-between gap-3 py-5">
-          <p className="font-sans text-xs text-on-deep/50">
-            © {new Date().getFullYear()} {SITE.name}. {SITE.hoursNote}
-          </p>
-          <p className="font-sans text-xs text-on-deep/50">{SITE.priceNote}</p>
+        <Container className="grid gap-3 py-5 font-mono text-[0.625rem] leading-relaxed text-on-deep/60 md:grid-cols-2 md:items-start">
+          <p>© {new Date().getFullYear()} {SITE.name}. {SITE.hoursNote}</p>
+          <p className="md:text-right">{SITE.priceNote}</p>
         </Container>
       </div>
     </footer>

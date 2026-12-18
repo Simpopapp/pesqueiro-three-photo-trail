@@ -27,6 +27,16 @@
 
   --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
   --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Escala tipográfica do caderno de batimetria */
+  --text-eyebrow: 0.6875rem;
+  --text-data: 0.8125rem;
+  --text-lead: 1.125rem;
+  --text-h3: clamp(1.5rem, 2.4vw, 2rem);
+  --text-h2: clamp(2.25rem, 4.6vw, 4.25rem);
+  --text-h1: clamp(3rem, 9vw, 8.5rem);
+  --text-figure: clamp(4rem, 11vw, 9rem);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -59,6 +69,9 @@
   --color-water: var(--water);
   --color-line: var(--line);
   --color-on-deep: var(--on-deep);
+  --color-paper-deep: var(--paper-deep);
+  --color-brass-deep: var(--brass-deep);
+  --color-water-deep: var(--water-deep);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -90,6 +103,11 @@
   --line: oklch(0.86 0.02 85);
   /* Texto claro sobre superfícies escuras da marca: não inverte no tema escuro */
   --on-deep: oklch(0.975 0.012 85);
+
+  /* Camadas e acentos vivos do project2 */
+  --paper-deep: oklch(0.945 0.016 85);
+  --brass-deep: oklch(0.62 0.13 88);
+  --water-deep: oklch(0.4 0.08 195);
 
   /* Tokens de interface derivados da marca */
   --background: var(--paper);
@@ -139,6 +157,10 @@
   --water: oklch(0.62 0.075 195);
   --line: oklch(0.32 0.02 160);
   --on-deep: oklch(0.95 0.012 85);
+
+  --paper-deep: oklch(0.2 0.032 160);
+  --brass-deep: oklch(0.86 0.11 88);
+  --water-deep: oklch(0.24 0.05 195);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -278,8 +300,8 @@
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.045;
-  mix-blend-mode: multiply;
+  opacity: 0.07;
+  mix-blend-mode: soft-light;
 }
 
 /* Curvas de batimetria que se desenham */
@@ -381,5 +403,146 @@
 
   .group:hover .image-frame__img.is-loaded {
     transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- *
+ * project2 — tipografia de registro, máscara e recompensa
+ * ---------------------------------------------------------------- */
+
+.type-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-muted-foreground);
+}
+
+.type-data {
+  font-family: var(--font-mono);
+  font-size: var(--text-data);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted-foreground);
+}
+
+.type-figure {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: var(--color-brass);
+}
+
+.type-lead {
+  font-family: var(--font-sans);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--color-muted-foreground);
+}
+
+/* Fraunces com os eixos desenhados à mão */
+.display-wonk {
+  font-variation-settings: "opsz" 144, "SOFT" 40, "WONK" 1;
+}
+
+/* Título que emerge por trás de uma máscara */
+.masked-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.masked-line__inner {
+  display: block;
+  transform: translate3d(0, 110%, 0);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.masked[data-revealed] .masked-line__inner {
+  transform: none;
+}
+
+/* Ondulações concêntricas */
+.ripple__ring {
+  transform-origin: center;
+  animation: ripple-expand 6s ease-out infinite;
+}
+
+@keyframes ripple-expand {
+  from {
+    transform: scale(0.35);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Barra de leitura */
+.scroll-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 70;
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  background-color: var(--color-brass);
+  pointer-events: none;
+}
+
+/* Botão magnético */
+.magnetic__inner {
+  display: inline-flex;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Entrada de rota */
+.page-fade {
+  animation: page-fade 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Margem técnica vertical */
+.register-col {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+  writing-mode: vertical-rl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masked-line__inner {
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .ripple__ring {
+    animation: none;
+    opacity: 0.3;
+  }
+
+  .page-fade {
+    animation: none;
+  }
+
+  .magnetic__inner {
+    transition: none;
+    transform: none !important;
   }
 }

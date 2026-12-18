@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 /**
  * Moldura de imagem com aspecto fixo e fallback em gradiente.
  * O layout nunca colapsa se a imagem falhar ou ainda estiver carregando.
+ * Com `caption`, o bloco vira uma figura com legenda na voz de registro.
  */
 export function ImageFrame({
   src,
@@ -12,12 +13,14 @@ export function ImageFrame({
   className,
   eager = false,
   ratio = "4 / 3",
+  caption,
 }: {
   src: string;
   alt: string;
   className?: string | undefined;
   eager?: boolean | undefined;
   ratio?: string | undefined;
+  caption?: string | undefined;
 }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -36,10 +39,13 @@ export function ImageFrame({
     }
   }, [src]);
 
-  return (
-    <div className={cn("image-frame", className)} style={{ aspectRatio: ratio }}>
+  const frame = (
+    <div
+      className={cn("image-frame", !caption && className)}
+      style={{ aspectRatio: ratio }}
+    >
       {failed ? (
-        <span className="absolute inset-0 grid place-items-center px-6 text-center font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground">
+        <span className="absolute inset-0 grid place-items-center px-6 text-center font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground">
           imagem indisponível
         </span>
       ) : (
@@ -56,5 +62,14 @@ export function ImageFrame({
         />
       )}
     </div>
+  );
+
+  if (!caption) return frame;
+
+  return (
+    <figure className={className}>
+      {frame}
+      <figcaption className="type-data mt-3">{caption}</figcaption>
+    </figure>
   );
 }

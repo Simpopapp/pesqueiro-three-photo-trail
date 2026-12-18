@@ -13,12 +13,14 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { GrainOverlay } from "@/components/site/GrainOverlay";
+import { PageFade } from "@/components/site/PageFade";
+import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SITE } from "@/content/site";
 
 const FONT_HREF =
-  "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Archivo:wght@300..700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Archivo:wght@300..700&family=Space+Mono:wght@400;700&display=swap";
 
 function NotFoundComponent() {
   return (
@@ -150,9 +152,12 @@ function RootComponent() {
         Pular para o conteúdo
       </a>
       <SiteHeader />
+      <ScrollProgress />
       <main id="conteudo">
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        <PageFade>
+          <Outlet />
+        </PageFade>
       </main>
       <SiteFooter />
       <GrainOverlay />
